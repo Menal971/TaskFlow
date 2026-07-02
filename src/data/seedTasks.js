@@ -1,0 +1,88 @@
+const now = new Date();
+
+const addDays = (date, days) => {
+  const copy = new Date(date);
+  copy.setDate(copy.getDate() + days);
+  return copy.toISOString();
+};
+
+export const seedTasks = [
+  {
+    id: crypto.randomUUID(),
+    title: 'Prepare internship weekly progress report',
+    description: 'Summarize completed work, blockers, and next steps for the supervisor check-in.',
+    status: 'in-progress',
+    priority: 'high',
+    dueDate: addDays(now, 1),
+    createdAt: addDays(now, -2),
+    updatedAt: addDays(now, -1),
+    completed: false,
+    category: 'Work',
+    tags: ['internship', 'report'],
+  },
+  {
+    id: crypto.randomUUID(),
+    title: 'Refine task manager dashboard UI',
+    description: 'Improve metric cards, spacing, and visual hierarchy for the internship demo.',
+    status: 'todo',
+    priority: 'high',
+    dueDate: addDays(now, 3),
+    createdAt: addDays(now, -1),
+    updatedAt: addDays(now, -1),
+    completed: false,
+    category: 'Project',
+    tags: ['react', 'design'],
+  },
+  {
+    id: crypto.randomUUID(),
+    title: 'Read API integration notes',
+    description: 'Review how the app can later connect to a backend service and auth flow.',
+    status: 'todo',
+    priority: 'medium',
+    dueDate: addDays(now, 5),
+    createdAt: addDays(now, -4),
+    updatedAt: addDays(now, -2),
+    completed: false,
+    category: 'Learning',
+    tags: ['backend', 'notes'],
+  },
+  {
+    id: crypto.randomUUID(),
+    title: 'Organize tomorrow’s priorities',
+    description: 'Pick the top three tasks for the next work session.',
+    status: 'completed',
+    priority: 'medium',
+    dueDate: addDays(now, 0),
+    createdAt: addDays(now, -3),
+    updatedAt: addDays(now, 0),
+    completed: true,
+    category: 'Planning',
+    tags: ['daily', 'focus'],
+  },
+  {
+    id: crypto.randomUUID(),
+    title: 'Fix mobile sidebar spacing issue',
+    description: 'Check responsiveness for the task manager layout on smaller screens.',
+    status: 'todo',
+    priority: 'low',
+    dueDate: addDays(now, -1),
+    createdAt: addDays(now, -5),
+    updatedAt: addDays(now, -3),
+    completed: false,
+    category: 'Bugfix',
+    tags: ['responsive', 'ui'],
+  },
+  {
+    id: crypto.randomUUID(),
+    title: 'Create presentation talking points',
+    description: 'Prepare a short explanation of architecture, UX choices, and future improvements.',
+    status: 'in-progress',
+    priority: 'high',
+    dueDate: addDays(now, 2),
+    createdAt: addDays(now, -1),
+    updatedAt: addDays(now, 0),
+    completed: false,
+    category: 'Presentation',
+    tags: ['demo', 'supervisor'],
+  },
+];
